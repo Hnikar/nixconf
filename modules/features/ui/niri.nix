@@ -432,6 +432,12 @@
 
           output "DP-1" {
             mode "2560x1440@164.999"
+            position x=0 y=0
+          };
+
+          output "DP-3" {
+            transform "90"
+            position x=2560 y=-240
           };
         '';
 
