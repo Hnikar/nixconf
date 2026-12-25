@@ -178,6 +178,7 @@
           # Productivity
           nixfmt
           onlyoffice-desktopeditors
+          qwen-code
 
           # Security
           proton-vpn
