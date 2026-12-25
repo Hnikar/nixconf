@@ -36,6 +36,7 @@
         baobab
         gnome-disk-utility
         apostrophe
+        drawing
 
         ###
 
