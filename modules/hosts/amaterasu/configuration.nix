@@ -21,6 +21,7 @@
         # Services and hardware helpers
         self.nixosModules.openTabletDriver
         self.nixosModules.containerTools
+        self.nixosModules.nixLd
 
         # App suites
         self.nixosModules.gaming
@@ -47,7 +48,6 @@
         ++ (with pkgs-unstable; [
           osu-lazer-bin
         ]);
-
       users.users.izanagi.description = "Izanagi";
     };
 }
