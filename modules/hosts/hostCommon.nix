@@ -169,6 +169,7 @@
           kooha
           bind
           amdgpu_top
+          flameshot
 
           # Media
           foliate
