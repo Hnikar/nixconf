@@ -374,7 +374,7 @@
               "Mod+WheelScrollUp".focus-workspace-up = { };
 
               # Screenshots
-              "Print".spawn-sh = "${lib.getExe pkgs.flameshot} gui";
+              "Print".screenshot = { };
               "Ctrl+Print".screenshot-screen = { };
               "Alt+Print".screenshot-window = { };
 
