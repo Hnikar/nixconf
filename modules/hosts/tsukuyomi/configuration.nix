@@ -7,6 +7,8 @@
         # Hardware and boot
         self.nixosModules.hostTsukuyomiHardware
         self.nixosModules.hostCommon
+        self.nixosModules.gaming
+        self.nixosModules.containerTools
       ];
 
       # Bootloader
