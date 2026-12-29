@@ -40,6 +40,10 @@
             origin = "flathub";
           }
           {
+            appId = "org.signal.Signal";
+            origin = "flathub";
+          }
+          {
             appId = "org.freesmlauncher.FreesmLauncher";
             origin = "freesmlauncher";
           }
