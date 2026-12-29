@@ -62,6 +62,11 @@
       url = "github:Novattz/creamlinux-installer";
       flake = false;
     };
+
+    niri-tablet = {
+      url = "github:GGEZUS/niri-tablet/v26.04.20";
+      flake = false;
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

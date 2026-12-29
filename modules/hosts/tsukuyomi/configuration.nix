@@ -43,6 +43,7 @@
       # System packages
       environment.systemPackages = with pkgs; [
         # Misc
+        wvkbd
       ];
 
       users.users.nozuchi.description = "Nozuchi";

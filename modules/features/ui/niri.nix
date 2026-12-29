@@ -45,6 +45,18 @@
         config.allowUnfree = true;
       };
 
+      niriTablet = pkgs.niri.overrideAttrs (previousAttrs: {
+        pname = "niri-tablet";
+        postPatch = (previousAttrs.postPatch or "") + ''
+          for patch_file in ${inputs.niri-tablet}/pkg/*.patch; do
+            echo "Applying $patch_file"
+            patch -Np1 < "$patch_file"
+          done
+        '';
+      });
+
+      niriTabletOsk = pkgs.writeShellScriptBin "niri-osk" "#!/bin/sh\nexec ${lib.getExe pkgs.wvkbd} \"$@\"\n";
+
       niriNotifyFocus =
         let
           python = pkgs.python3.withPackages (ps: [
@@ -216,10 +228,15 @@
           extraBinds ? { },
           inputSettings ? { },
           monitorBinds ? { },
+          package ? null,
         }:
         inputs.wrapper-modules.wrappers.niri.wrap {
           inherit pkgs;
-          package = (pkgs.extend inputs.niri.overlays.niri).niri-unstable;
+          package =
+            if package == null then
+              (pkgs.extend inputs.niri.overlays.niri).niri-unstable
+            else
+              package;
 
           settings = {
             inherit spawn-at-startup;
@@ -448,6 +465,8 @@
       };
 
       packages.myNiri-Tsukuyomi = mkNiri {
+        package = niriTablet;
+
         spawn-at-startup = [
           (lib.getExe pkgs.noctalia-shell)
           braveSmartDelay
@@ -461,6 +480,34 @@
           output "eDP-1" {
             mode "1920x1080@60.001"
           };
+
+          gestures {
+            show-touch-points "gestures"
+
+            touchscreen-swipe {
+              fingers 3
+              horizontal-swipe "move-view"
+
+              tap { maximize-column; }
+              tap-more { toggle-overview; }
+              swipe-more-down { close-window; }
+              swipe-more-up { fullscreen-window; }
+
+              hold {
+                left { move-column-left; }
+                right { move-column-right; }
+                up { move-window-to-workspace-up; }
+                down { move-window-to-workspace-down; }
+              }
+            }
+
+            touchscreen-edge-swipe {
+              bottom { spawn "${lib.getExe niriTabletOsk}" "toggle"; }
+              top { toggle-overview; }
+              left { focus-column-left; }
+              right { focus-column-right; }
+            }
+          }
         '';
 
         inputSettings = {
