@@ -18,6 +18,16 @@
       ];
       services.flatpak = {
         enable = true;
+        remotes = [
+          {
+            name = "flathub";
+            location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+          }
+          {
+            name = "freesmlauncher";
+            location = "https://flatpak.freesmlauncher.org/freesmlauncher.flatpakrepo";
+          }
+        ];
         packages = [
           # "org.gtk.Gtk3theme.adw-gtk3-dark"
           # "org.gtk.Gtk3theme.adw-gtk3"
@@ -28,6 +38,10 @@
           {
             appId = "com.github.tchx84.Flatseal";
             origin = "flathub";
+          }
+          {
+            appId = "org.freesmlauncher.FreesmLauncher";
+            origin = "freesmlauncher";
           }
         ];
         update.auto = {
