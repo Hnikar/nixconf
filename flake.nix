@@ -67,6 +67,8 @@
       url = "github:GGEZUS/niri-tablet/v26.04.20";
       flake = false;
     };
+
+    nixbuds.url = "github:jjamesmartiin/nixbuds";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

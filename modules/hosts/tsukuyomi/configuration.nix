@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ self, ... }:
 {
   flake.nixosModules.hostTsukuyomiConfiguration =
     { pkgs, lib, ... }:
@@ -9,6 +9,7 @@
         self.nixosModules.hostCommon
         self.nixosModules.gaming
         self.nixosModules.containerTools
+        self.nixosModules.nixbuds
       ];
 
       # Bootloader
